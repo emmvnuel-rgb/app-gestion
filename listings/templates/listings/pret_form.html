@@ -1,0 +1,18 @@
+{% extends 'listings/agent_list.html' %}
+
+{% block content %}
+<div class="card p-5 shadow">
+    <h2 class="mb-4">Nouvelle Demande de Prêt</h2>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ form.as_p }}
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success px-4">Enregistrer</button>
+            <a href="{% url 'agent-list' %}" class="btn btn-secondary px-4">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Prêts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding: 40px; }
+        .header-title { color: #0d6efd; border-bottom: 2px solid #0d6efd; padding-bottom: 10px; margin-bottom: 30px; }
+        .card { border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="header-title">Système de Gestion des Prêts</h1>
+
+        {% block content %}
+        <div class="card p-4 mb-4">
+            <h3>Nos Agents</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr><th>Nom de l'Agent</th></tr>
+                </thead>
+                <tbody>
+                    {% for agent in agents %}
+                    <tr><td>{{ agent.nom }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card p-4">
+            <h3>Suivi des Remboursements</h3>
+            <table class="table table-bordered table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Agent</th>
+                        <th>Montant</th>
+                        <th>Date de prise</th>
+                        <th>Échéance (60j)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pret in prets %}
+                    <tr>
+                        <td class="fw-bold">{% if pret.agent %}
+                                {{ pret.agent}}
+                            {% else %}
+                                {{ pret.agent }}
+                            {% endif %}</td>
+                        <td class="text-success">{{ pret.montant }} FCFA</td>
+                        <td>{{ pret.date_prise|date:"d/m/Y" }}</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ pret.date_remboursement|date:"d/m/Y" }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center">Aucun prêt en cours.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="mt-4">
+                <a href="{% url 'pret-create' %}" class="btn btn-primary">+ Nouvelle demande</a>
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+</body>
+</html>
