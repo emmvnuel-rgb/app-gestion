@@ -2,6 +2,9 @@ from django.shortcuts import render, redirect
 from .models import Agent, Pret
 from .forms import PretForm 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+
+@login_required
 
 def agent_list(request):
     agents = Agent.objects.all()
@@ -12,6 +15,8 @@ def agent_list(request):
     })
 
 # --- TA NOUVELLE VUE (À AJOUTER) ---
+@login_required
+
 def pret_create(request):
     if request.method == 'POST':
         form = PretForm(request.POST)
