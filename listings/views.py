@@ -14,17 +14,17 @@ def agent_list(request):
         'prets': prets
     })
 
-# --- TA NOUVELLE VUE (À AJOUTER) ---
+
 @login_required
 
 def pret_create(request):
     if request.method == 'POST':
         form = PretForm(request.POST)
         if form.is_valid():
-            form.save() # Enregistre en base de données
+            form.save() 
             messages.success(request, "Le prêt a été enregistré avec succès !")
-            return redirect('agent-list') # Redirige vers le tableau
+            return redirect('agent-list') 
     else:
-        form = PretForm() # Affiche le formulaire vide au début
+        form = PretForm() 
     
     return render(request, 'listings/pret_form.html', {'form': form})
