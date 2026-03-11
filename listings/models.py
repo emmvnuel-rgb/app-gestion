@@ -20,6 +20,7 @@ class Pret(models.Model):
     date_prise = models.DateField(auto_now_add=True) 
     montant = models.IntegerField()
     echeance = models.IntegerField(help_text="Délai en jours")
+    type_de_pret = models.CharField
     
     
     @property
